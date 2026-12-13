@@ -1,0 +1,42 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "system"
+  },
+  "plugins": ["./herdr-opencode"],
+  "diffs": {
+    "wrap": "word"
+  },
+  "session": {
+    "sidebar": "hide",
+    "scrollbar": true,
+    "thinking": "hide",
+    "markdown": "rendered",
+    "permissions": "autoaccept",
+    "new_location": "launch",
+    "grouping": "auto",
+    "verbosity": "low",
+    "image_preview": false
+  },
+  "attention": {
+    "notifications": true,
+    "volume": 0.5
+  },
+  "animations": true,
+  "tabs": {
+    "mode": "auto"
+  },
+  "terminal": {
+    "copy": "select"
+  },
+  "scroll": {
+    "acceleration": true
+  },
+  "debug": {
+    "devtools": false
+  },
+  "prompt": {
+    "paste": "full",
+    "editor": true
+  }
+}

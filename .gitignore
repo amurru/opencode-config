@@ -1,0 +1,16 @@
+# Runtime data and secrets - never commit
+node_modules/
+opencode.db
+opencode.db-*
+opencode.db.*
+service.json
+*.bak*
+.pi/
+
+# Installed and managed by Herdr (reinstalled by `herdr integration install opencode`)
+herdr-opencode/
+herdr-tui-session.js
+plugins/herdr-agent-state.js
+
+# Skills are maintained separately for now
+skills/

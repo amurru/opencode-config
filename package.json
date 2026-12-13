@@ -1,0 +1,15 @@
+{
+  "name": "opencode-config",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@opencode/plugin": "^2.0.17",
+    "opencode-wakatime": "^1.4.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2"
+  }
+}

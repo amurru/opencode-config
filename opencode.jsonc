@@ -1,0 +1,393 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "shell": "/bin/zsh",
+  "model": "opencode-go/muse-spark-1.3-contributor",
+  "default_agent": "director",
+  "snapshots": true,
+  "plugins": ["opencode-wakatime"],
+  "formatter": true,
+  "watcher": {
+    "ignore": [
+      "dist/**",
+      "coverage/**",
+      "node_modules/**",
+      ".git/**",
+      "vendor/**",
+    ],
+  },
+  "tool_output": {
+    "max_lines": 2000,
+    "max_bytes": 51200,
+  },
+  "compaction": {
+    "auto": true,
+    "keep": {
+      "tokens": 15000,
+    },
+    "buffer": 20000,
+  },
+  // "permissions": [
+  //   // subagent * deny must stay first: agent rules are appended after global rules.
+  //   { "action": "subagent", "resource": "*", "effect": "deny" },
+  //   // external_directory ask applies to everything outside the active Location.
+  //   { "action": "external_directory", "resource": "*", "effect": "ask" },
+  //   { "action": "webfetch", "resource": "*", "effect": "ask" },
+  //   { "action": "markitdown_*", "resource": "*", "effect": "ask" },
+  //   { "action": "lightpanda_*", "resource": "*", "effect": "ask" },
+  //   { "action": "websearch", "resource": "*", "effect": "ask" },
+  //   { "action": "deepwiki_*", "resource": "*", "effect": "ask" },
+  //   { "action": "context7_*", "resource": "*", "effect": "ask" },
+  //   { "action": "shell", "resource": "*", "effect": "ask" },
+  //   { "action": "shell", "resource": "git status *", "effect": "allow" },
+  //   { "action": "shell", "resource": "git diff *", "effect": "allow" },
+  //   { "action": "shell", "resource": "git log *", "effect": "allow" },
+  //   { "action": "shell", "resource": "git show *", "effect": "allow" },
+  //   { "action": "shell", "resource": "git branch *", "effect": "allow" },
+  //   { "action": "shell", "resource": "ls *", "effect": "allow" },
+  //   // read-only observation commands: every agent may LOOK at the repo.
+  //   // They are the commands a subagent needs to do its job (list files,
+  //   // find a path, search content, count lines) and none of them writes.
+  //   // BOTH the bare form and the " *" form are listed, so the command
+  //   // works whether or not the engine applies the trailing-" *" rule.
+  //   { "action": "shell", "resource": "ls", "effect": "allow" },
+  //   { "action": "shell", "resource": "pwd *", "effect": "allow" },
+  //   { "action": "shell", "resource": "pwd", "effect": "allow" },
+  //   { "action": "shell", "resource": "find *", "effect": "allow" },
+  //   { "action": "shell", "resource": "find", "effect": "allow" },
+  //   { "action": "shell", "resource": "grep *", "effect": "allow" },
+  //   { "action": "shell", "resource": "grep", "effect": "allow" },
+  //   { "action": "shell", "resource": "wc *", "effect": "allow" },
+  //   { "action": "shell", "resource": "wc", "effect": "allow" },
+  //   // cat * deny must precede the extension allowlist (base default would otherwise allow every cat).
+  //   { "action": "shell", "resource": "cat *", "effect": "deny" },
+  //   { "action": "shell", "resource": "cat *.md", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.markdown", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.txt", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.json", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.jsonc", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.yaml", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.yml", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.toml", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.mod", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.sum", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.lock", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.ts", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.tsx", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.js", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.jsx", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.mjs", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.cjs", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.py", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.go", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.rs", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.java", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.rb", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.css", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.scss", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.html", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.xml", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.svg", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.graphql", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.proto", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat *.sql", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat Dockerfile*", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat Makefile*", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat README*", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat CHANGELOG*", "effect": "allow" },
+  //   { "action": "shell", "resource": "cat LICENSE*", "effect": "allow" },
+  //   // 7 infix cat denies stay after the extension allowlist and before the exact template allow.
+  //   { "action": "shell", "resource": "cat *.env*", "effect": "deny" },
+  //   { "action": "shell", "resource": "cat *.pem*", "effect": "deny" },
+  //   { "action": "shell", "resource": "cat *.key*", "effect": "deny" },
+  //   { "action": "shell", "resource": "cat *id_rsa*", "effect": "deny" },
+  //   { "action": "shell", "resource": "cat *id_ed25519*", "effect": "deny" },
+  //   {
+  //     "action": "shell",
+  //     "resource": "cat *.aws/credentials*",
+  //     "effect": "deny",
+  //   },
+  //   {
+  //     "action": "shell",
+  //     "resource": "cat *.git-credentials*",
+  //     "effect": "deny",
+  //   },
+  //   // exact template allow is an EXACT literal (no wildcard) so multi-arg commands cannot match it.
+  //   { "action": "shell", "resource": "cat .env.example", "effect": "allow" },
+  //   { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
+  //   { "action": "shell", "resource": "git push *", "effect": "ask" },
+  //   { "action": "read", "resource": "**/.env", "effect": "deny" },
+  //   { "action": "read", "resource": "**/.env.*", "effect": "deny" },
+  //   { "action": "read", "resource": "**/*.env", "effect": "deny" },
+  //   { "action": "read", "resource": "**/*.pem", "effect": "deny" },
+  //   { "action": "read", "resource": "**/*.key", "effect": "deny" },
+  //   { "action": "read", "resource": "**/id_rsa*", "effect": "deny" },
+  //   { "action": "read", "resource": "**/id_ed25519*", "effect": "deny" },
+  //   { "action": "read", "resource": "**/.aws/credentials", "effect": "deny" },
+  //   { "action": "read", "resource": "**/.git-credentials", "effect": "deny" },
+  //   { "action": "read", "resource": "*.env", "effect": "deny" },
+  //   { "action": "read", "resource": "*.env.*", "effect": "deny" },
+  //   { "action": "read", "resource": "*.pem", "effect": "deny" },
+  //   { "action": "read", "resource": "*.key", "effect": "deny" },
+  //   { "action": "read", "resource": "id_rsa*", "effect": "deny" },
+  //   { "action": "read", "resource": "id_ed25519*", "effect": "deny" },
+  //   { "action": "read", "resource": ".aws/credentials", "effect": "deny" },
+  //   { "action": "read", "resource": ".git-credentials", "effect": "deny" },
+  //   // read *.env.example allow must stay after the read deny run.
+  //   { "action": "read", "resource": "*.env.example", "effect": "allow" },
+  //   { "action": "edit", "resource": "**/.env", "effect": "deny" },
+  //   { "action": "edit", "resource": "**/.env.*", "effect": "deny" },
+  //   { "action": "edit", "resource": "**/*.env", "effect": "deny" },
+  //   { "action": "edit", "resource": "**/*.pem", "effect": "deny" },
+  //   { "action": "edit", "resource": "**/*.key", "effect": "deny" },
+  //   { "action": "edit", "resource": "**/id_rsa*", "effect": "deny" },
+  //   { "action": "edit", "resource": "**/id_ed25519*", "effect": "deny" },
+  //   { "action": "edit", "resource": "**/.aws/credentials", "effect": "deny" },
+  //   { "action": "edit", "resource": "**/.git-credentials", "effect": "deny" },
+  //   { "action": "edit", "resource": "*.env", "effect": "deny" },
+  //   { "action": "edit", "resource": "*.env.*", "effect": "deny" },
+  //   { "action": "edit", "resource": "*.pem", "effect": "deny" },
+  //   { "action": "edit", "resource": "*.key", "effect": "deny" },
+  //   { "action": "edit", "resource": "id_rsa*", "effect": "deny" },
+  //   { "action": "edit", "resource": "id_ed25519*", "effect": "deny" },
+  //   { "action": "edit", "resource": ".aws/credentials", "effect": "deny" },
+  //   { "action": "edit", "resource": ".git-credentials", "effect": "deny" },
+  //   // 15 config-dir and shell-startup edit denies harden the OpenCode config directory.
+  //   // The ABSOLUTE rules are the real boundary: they deny every file under
+  //   // ~/.config/opencode whenever an agent reaches it from another project.
+  //   // The Location-relative rules cover the case where the config dir IS the
+  //   // active Location (the engine reports internal paths relative to the
+  //   // Location, so an absolute rule cannot match them). They are narrowed to
+  //   // the config levers - config file, instructions, agent definitions, plugin
+  //   // code - so project paths named agents/, plugins/, test/, skills/,
+  //   // commands/ and a project package.json stay writable.
+  //   {
+  //     "action": "edit",
+  //     "resource": "$HOME/.config/opencode/*",
+  //     "effect": "deny",
+  //   },
+  //   { "action": "edit", "resource": "**/.config/opencode/*", "effect": "deny" },
+  //   { "action": "edit", "resource": "$HOME/.zshrc", "effect": "deny" },
+  //   { "action": "edit", "resource": "$HOME/.zshenv", "effect": "deny" },
+  //   { "action": "edit", "resource": "$HOME/.zprofile", "effect": "deny" },
+  //   { "action": "edit", "resource": "$HOME/.bashrc", "effect": "deny" },
+  //   { "action": "edit", "resource": "opencode.jsonc", "effect": "deny" },
+  //   { "action": "edit", "resource": "agents/*.md", "effect": "deny" },
+  //   { "action": "edit", "resource": ".zshrc", "effect": "deny" },
+  //   { "action": "edit", "resource": ".zshenv", "effect": "deny" },
+  //   { "action": "edit", "resource": ".zprofile", "effect": "deny" },
+  //   { "action": "edit", "resource": ".bashrc", "effect": "deny" },
+  //   { "action": "edit", "resource": "plugins/*.ts", "effect": "deny" },
+  //   { "action": "edit", "resource": "plugins/*.js", "effect": "deny" },
+  //   { "action": "edit", "resource": "AGENTS.md", "effect": "allow" },
+  //   // edit *.env.example allow must stay after the edit deny run AND after the 15 config-dir denies.
+  //   { "action": "edit", "resource": "*.env.example", "effect": "allow" },
+  // ],
+  "policies": [
+    { "action": "tool.use", "resource": "read:**/.env", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:**/.env.*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:**/*.env", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:**/*.pem", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:**/*.key", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:**/id_rsa*", "effect": "deny" },
+    {
+      "action": "tool.use",
+      "resource": "read:**/id_ed25519*",
+      "effect": "deny",
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:**/.aws/credentials",
+      "effect": "deny",
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:**/.git-credentials",
+      "effect": "deny",
+    },
+    { "action": "tool.use", "resource": "read:*.env", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.env.*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.pem", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.key", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:id_rsa*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:id_ed25519*", "effect": "deny" },
+    {
+      "action": "tool.use",
+      "resource": "read:.aws/credentials",
+      "effect": "deny",
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:.git-credentials",
+      "effect": "deny",
+    },
+    { "action": "tool.use", "resource": "edit:**/.env", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:**/.env.*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:**/*.env", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:**/*.pem", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:**/*.key", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:**/id_rsa*", "effect": "deny" },
+    {
+      "action": "tool.use",
+      "resource": "edit:**/id_ed25519*",
+      "effect": "deny",
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:**/.aws/credentials",
+      "effect": "deny",
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:**/.git-credentials",
+      "effect": "deny",
+    },
+    { "action": "tool.use", "resource": "edit:*.env", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.env.*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.pem", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.key", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:id_rsa*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:id_ed25519*", "effect": "deny" },
+    {
+      "action": "tool.use",
+      "resource": "edit:.aws/credentials",
+      "effect": "deny",
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:.git-credentials",
+      "effect": "deny",
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:**/.config/opencode/*",
+      "effect": "deny",
+    },
+    // 5 Location-relative config-lever backstops: they deny the same paths as
+    // the permissions layer, but as POLICIES, so no agent-level allow (e.g. an
+    // `edit "*" allow`) can shadow them. They cover the case where the config
+    // dir IS the active Location, where the absolute backstop cannot match.
+    {
+      "action": "tool.use",
+      "resource": "edit:opencode.jsonc",
+      "effect": "deny",
+    },
+    // { "action": "tool.use", "resource": "edit:AGENTS.md", "effect": "allow" },
+    // { "action": "tool.use", "resource": "edit:agents/*.md", "effect": "deny" },
+    // { "action": "tool.use", "resource": "edit:plugins/*.ts", "effect": "deny" },
+    // { "action": "tool.use", "resource": "edit:plugins/*.js", "effect": "deny" },
+
+    // policies 7 infix cat denies must stay before the policies exact template allow.
+    { "action": "tool.use", "resource": "shell:cat *.env*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:cat *.pem*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:cat *.key*", "effect": "deny" },
+    {
+      "action": "tool.use",
+      "resource": "shell:cat *id_rsa*",
+      "effect": "deny",
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:cat *id_ed25519*",
+      "effect": "deny",
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:cat *.aws/credentials*",
+      "effect": "deny",
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:cat *.git-credentials*",
+      "effect": "deny",
+    },
+    // policies exact template allow lifts the earlier infix deny only for bare cat .env.example.
+    {
+      "action": "tool.use",
+      "resource": "shell:cat .env.example",
+      "effect": "allow",
+    },
+    { "action": "tool.use", "resource": "shell:rm -rf *", "effect": "deny" },
+    {
+      "action": "tool.use",
+      "resource": "read:*.env.example",
+      "effect": "allow",
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:*.env.example",
+      "effect": "allow",
+    },
+  ],
+  "agents": {
+    "build": {
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "allow" },
+      ],
+    },
+    "plan": {
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "allow" },
+      ],
+    },
+    "explore": {
+      "model": "opencode-go/muse-spark-1.3-contributor#low",
+    },
+  },
+  "websearch": {
+    "provider": "random",
+  },
+  "mcp": {
+    "timeout": {
+      "startup": 15000,
+      "catalog": 30000,
+    },
+    "servers": {
+      "markitdown": {
+        "type": "local",
+        "disabled": true,
+        "command": ["uvx", "markitdown-mcp"],
+      },
+      "lightpanda": {
+        "type": "local",
+        "command": ["lightpanda", "mcp"],
+      },
+      "neon": {
+        "type": "local",
+        "disabled": true,
+        "command": [
+          "npx",
+          "-y",
+          "@neondatabase/mcp-server-neon",
+          "start",
+          "{env:NEON_API_KEY}",
+        ],
+      },
+      "ghidra-mcp": {
+        "type": "local",
+        "disabled": true,
+        "command": [
+          "python",
+          "/home/amurru/Projects/reverse-engineering/bridge_mcp_ghidra.py",
+        ],
+      },
+      "moonbunny": {
+        "type": "remote",
+        "disabled": true,
+        "url": "http://localhost:50052",
+      },
+      "browse": {
+        "type": "local",
+        "command": ["/home/amurru/.local/bin/browse", "mcp"],
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update",
+        },
+        "cwd": "~",
+        "pool": true,
+      },
+      "semgrep": {
+        "type": "local",
+        "command": ["semgrep", "mcp"],
+      },
+    },
+  },
+}
