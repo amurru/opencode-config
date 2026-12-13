@@ -53,9 +53,9 @@ let logFile: string;
 let worktree: string;
 let savedEnv: Record<string, string | undefined>;
 
-function git(args: string[]): string {
+function git(args: string[], cwd = repo): string {
 	return execFileSync("git", args, {
-		cwd: repo,
+		cwd,
 		encoding: "utf8",
 		env: {
 			...process.env,
@@ -175,5 +175,17 @@ describe("herdr worktree strategy", () => {
 		expect(existsSync(directory)).toBe(true);
 		await strategy().remove({ directory, force: true }, { signal: signal() });
 		expect(existsSync(directory)).toBe(false);
+		expect(git(["branch", "--list", "fallback"]).trim()).toBe("");
+	});
+
+	test("remove keeps a branch whose commits are not merged", async () => {
+		const directory = join(root, "unmerged");
+		git(["worktree", "add", "-q", "-b", "unmerged", directory]);
+		writeFileSync(join(directory, "new.txt"), "work\n");
+		git(["add", "."], directory);
+		git(["commit", "-qm", "unmerged work"], directory);
+		await strategy().remove({ directory, force: true }, { signal: signal() });
+		expect(existsSync(directory)).toBe(false);
+		expect(git(["branch", "--list", "unmerged"]).trim()).not.toBe("");
 	});
 });

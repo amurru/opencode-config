@@ -22,7 +22,7 @@
 
 import { Plugin, Worktree } from "@opencode/plugin";
 import { spawn } from "node:child_process";
-import { basename, resolve } from "node:path";
+import { basename, dirname, resolve } from "node:path";
 
 interface HerdrWorktreesOptions {
 	/** Force the strategy on or off. Default: on when a Herdr server answers. */
@@ -240,6 +240,41 @@ async function removeWithGit(directory: string, force: boolean, signal: AbortSig
 	}
 }
 
+interface Checkout {
+	root: string;
+	branch: string;
+}
+
+/** Records the checkout's branch before its directory is removed. */
+async function inspectCheckout(directory: string, signal: AbortSignal): Promise<Checkout | undefined> {
+	try {
+		const branch = (await run("git", ["-C", directory, "branch", "--show-current"], signal)).trim();
+		if (!branch) return undefined;
+		const common = (await run("git", ["-C", directory, "rev-parse", "--git-common-dir"], signal)).trim();
+		if (!common) return undefined;
+		return { root: dirname(resolve(directory, common)), branch };
+	} catch {
+		return undefined;
+	}
+}
+
+/**
+ * Deletes the worktree's branch only when its commits are already reachable
+ * from the root checkout. Unmerged branches keep their commits, so removing a
+ * worktree can never lose work.
+ */
+async function deleteMergedBranch(checkout: Checkout, signal: AbortSignal): Promise<void> {
+	try {
+		const target = (await run("git", ["-C", checkout.root, "symbolic-ref", "--short", "HEAD"], signal)).trim();
+		if (!target || target === checkout.branch) return;
+		await run("git", ["-C", checkout.root, "merge-base", "--is-ancestor", checkout.branch, target], signal);
+		await run("git", ["-C", checkout.root, "branch", "-d", checkout.branch], signal);
+	} catch {
+		// Best effort: an unmerged, detached or already-deleted branch must not
+		// fail the worktree removal itself.
+	}
+}
+
 /** Builds the strategy object registered through `ctx.worktree.transform`. */
 export function createHerdrWorktreeStrategy(options: HerdrContext & Pick<HerdrWorktreesOptions, "focus">) {
 	const context: HerdrContext = {
@@ -286,6 +321,7 @@ export function createHerdrWorktreeStrategy(options: HerdrContext & Pick<HerdrWo
 			{ signal }: { signal: AbortSignal },
 		) {
 			const directory = resolve(input.directory);
+			const checkout = await inspectCheckout(directory, signal);
 			let workspaceID: string | undefined;
 			try {
 				const list = await call<HerdrWorktreeList>(
@@ -315,6 +351,7 @@ export function createHerdrWorktreeStrategy(options: HerdrContext & Pick<HerdrWo
 			}
 			if (!workspaceID) {
 				await removeWithGit(directory, input.force, signal);
+				if (checkout) await deleteMergedBranch(checkout, signal);
 				return;
 			}
 			try {
@@ -333,6 +370,7 @@ export function createHerdrWorktreeStrategy(options: HerdrContext & Pick<HerdrWo
 				}
 				throw error;
 			}
+			if (checkout) await deleteMergedBranch(checkout, signal);
 		},
 		async list(sourceDirectory: string, { signal }: { signal: AbortSignal }) {
 			const result = await call<HerdrWorktreeList>(
