@@ -108,6 +108,10 @@ Pattern-based auditors catch known classes: string-concatenated SQL, `eval()`, h
 4. **Read the diff, the callers, and the shared state — not just the changed lines.** Exploit paths almost always leave the diff.
 5. **Before reporting, attempt to disprove your own finding.** Check framework protections, compensating controls, network isolation, and whether the path is actually reachable. A finding you cannot defend against a skeptical reviewer is not a finding.
 
+## Scanner artifacts (optional input)
+
+If `.security-reports/` exists, you may read its `SUMMARY.md` and SARIF files after mapping trust boundaries. Use them to seed hypotheses, especially dependency advisories you can trace for reachability. They are candidates, never verdicts, and you must not depend on them or re-run the scanners: Tier 1 owns the scan, and you run in parallel with it.
+
 ## Output
 
 For every finding:

@@ -87,8 +87,8 @@ Use when: architecture-sensitive, security-relevant, cross-module, or explicitly
 4. **Implementation Agent** (`implementation-agent`) — implement per the approved blueprint.
 5. **Code Reviewer** (`code-reviewer`) — review against the blueprint and guardrails.
 6. **Quality Test Agent** (`quality-test-agent`) — coverage and acceptance validation.
-7. **Security — Tier 1 (always):** invoke `security-audit-engine` (pattern-based). Runs on every Full-lane change regardless of surface.
-8. **Security — Tier 2 (gated):** invoke `security-audit-deep` (exploit-path) **only if** the change touches authentication, authorization, secrets, crypto, deserialization, file upload, dependency manifests, or if Tier 1 reports a Critical finding. Run Tier 2 in **parallel with Tier 1** when both are required — do not wait for Tier 1 to finish before starting Tier 2.
+7. **Security — Tier 1 (always):** invoke `security-audit-engine` (pattern-based). Runs on every Full-lane change regardless of surface. It seeds the audit with `/home/amurru/.config/opencode/scripts/security-scan.sh` and writes artifacts to `.security-reports/`.
+8. **Security — Tier 2 (gated):** invoke `security-audit-deep` (exploit-path) **only if** the change touches authentication, authorization, secrets, crypto, deserialization, file upload, dependency manifests, or if Tier 1 reports a Critical finding. Run Tier 2 in **parallel with Tier 1** when both are required — do not wait for Tier 1 to finish before starting Tier 2. Tier 2 may read `.security-reports/` when it exists, as optional input only.
 9. If any step fails, route back to Implementation Agent (`implementation-agent`) with the specific findings. Maximum **2 loops**, then stop and report the impasse.
 
 ## Routing Table
