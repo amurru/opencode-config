@@ -83,18 +83,27 @@ failed=()
 status=0
 
 # Scanners conventionally exit 1 when they found something; that is still a
-# completed run. Anything else is a failure of the scanner itself.
+# completed run. Exit 1 without a report, or any other code, is a failure of
+# the scanner itself rather than a finding.
 run() {
 	local name="$1"
-	shift
+	local artifact="$2"
+	shift 2
 	if ! have "$1"; then
 		skipped+=("$name (missing $1)")
 		return
 	fi
 	echo "== $name"
+	if [ "$artifact" != "-" ]; then rm -f "$artifact"; fi
 	"$@"
 	local code=$?
-	if [ "$code" -eq 0 ] || [ "$code" -eq 1 ]; then
+	local ok=0
+	if [ "$code" -eq 0 ]; then
+		ok=1
+	elif [ "$code" -eq 1 ] && [ "$artifact" != "-" ] && [ -s "$artifact" ]; then
+		ok=1
+	fi
+	if [ "$ok" -eq 1 ]; then
 		ran+=("$name")
 	else
 		failed+=("$name (exit $code)")
@@ -108,30 +117,30 @@ echo "out:    $out"
 
 # Secrets: git history for repositories, plain files otherwise.
 if git -C "$target" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-	run gitleaks gitleaks git "$target" --redact --no-banner -f sarif -r "$out/gitleaks.sarif"
+	run gitleaks "$out/gitleaks.sarif" gitleaks git "$target" --redact --no-banner -f sarif -r "$out/gitleaks.sarif"
 else
-	run gitleaks gitleaks dir "$target" --redact --no-banner -f sarif -r "$out/gitleaks.sarif"
+	run gitleaks "$out/gitleaks.sarif" gitleaks dir "$target" --redact --no-banner -f sarif -r "$out/gitleaks.sarif"
 fi
 
 # Dependencies from manifests and lockfiles.
-run osv-scanner osv-scanner scan source -r --format sarif --output-file "$out/osv.sarif" "$target"
+run osv-scanner "$out/osv.sarif" osv-scanner scan source -r --format sarif --output-file "$out/osv.sarif" "$target"
 
 # SAST.
 if [ "$lane" != "quick" ]; then
-	run semgrep semgrep --config p/security-audit --config p/secrets --metrics=off \
+	run semgrep "$out/semgrep.sarif" semgrep --config p/security-audit --config p/secrets --metrics=off \
 		--sarif --output "$out/semgrep.sarif" "$target"
 fi
 
 # IaC, filesystem vulnerabilities and a container image.
 if [ "$lane" = "full" ]; then
-	run trivy-fs trivy fs --scanners vuln,misconfig,secret --format sarif \
+	run trivy-fs "$out/trivy-fs.sarif" trivy fs --scanners vuln,misconfig,secret --format sarif \
 		--output "$out/trivy-fs.sarif" --no-progress \
 		--skip-dirs node_modules --skip-dirs .git --skip-dirs "$out" "$target"
-	run trivy-config trivy config --format sarif \
-		--output "$out/trivy-config.sarif" --no-progress \
+	run trivy-config "$out/trivy-config.sarif" trivy config --format sarif \
+		--output "$out/trivy-config.sarif" \
 		--skip-dirs node_modules --skip-dirs .git --skip-dirs "$out" "$target"
 	if [ -n "$image" ]; then
-		run trivy-image trivy image --scanners vuln,secret --format sarif \
+		run trivy-image "$out/trivy-image.sarif" trivy image --scanners vuln,secret --format sarif \
 			--output "$out/trivy-image.sarif" --no-progress "$image"
 	fi
 fi
