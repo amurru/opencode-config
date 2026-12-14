@@ -14,11 +14,19 @@ if [ -n "$blocked" ]; then
 	exit 1
 fi
 
-# 2. Scan staged content for well-known credential shapes.
-patterns='sk-[A-Za-z0-9_-]{20,}|sk-ant-|ghp_[A-Za-z0-9]{20,}|github_pat_|xox[bap]-|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.'
-if hits=$(git grep --cached -n -I -E "$patterns" -- ':!hooks/pre-commit' 2>/dev/null); then
-	echo "pre-commit: possible credentials in staged content:" >&2
-	printf '%s\n' "$hits" >&2
-	echo "Remove them, or commit with --no-verify if this is a false positive." >&2
-	exit 1
+# 2. Credential scan: gitleaks when installed, pattern fallback otherwise.
+if command -v gitleaks >/dev/null 2>&1; then
+	if ! gitleaks git --staged --redact --no-banner --exit-code 1 .; then
+		echo "pre-commit: gitleaks found staged secrets (redacted above)." >&2
+		echo "Remove them, or commit with --no-verify if this is a false positive." >&2
+		exit 1
+	fi
+else
+	patterns='sk-[A-Za-z0-9_-]{20,}|sk-ant-|ghp_[A-Za-z0-9]{20,}|github_pat_|xox[bap]-|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.'
+	if hits=$(git grep --cached -n -I -E "$patterns" -- ':!hooks/pre-commit' 2>/dev/null); then
+		echo "pre-commit: possible credentials in staged content:" >&2
+		printf '%s\n' "$hits" >&2
+		echo "Remove them, or commit with --no-verify if this is a false positive." >&2
+		exit 1
+	fi
 fi
