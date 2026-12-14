@@ -14,3 +14,6 @@ plugins/herdr-agent-state.js
 
 # Skills are maintained separately for now
 skills/
+
+# Scanner output
+.security-reports/
