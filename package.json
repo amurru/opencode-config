@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "bun test test/"
+    "test": "bun test --path-ignore-patterns='skills/**'"
   },
   "dependencies": {
     "@opencode/plugin": "^2.0.17",
