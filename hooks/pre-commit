@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Blocks sensitive files and credential-looking content from being committed.
+# Installed via: git config core.hooksPath hooks
+set -euo pipefail
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+
+# 1. Never commit known secret-bearing files, whatever their content.
+blocked=$(printf '%s\n' "$staged" | grep -E '(^|/)(service\.json|opencode\.db($|-|\.)|\.env(\.[^/]*)?|id_rsa[^/]*|id_ed25519[^/]*|\.aws/credentials|\.git-credentials)$|\.(pem|key|p12|pfx)$' | grep -vE '(^|/)\.env\.example$' || true)
+if [ -n "$blocked" ]; then
+	echo "pre-commit: refusing to commit sensitive files:" >&2
+	printf '%s\n' "$blocked" >&2
+	echo "Unstage them with: git restore --staged <file>" >&2
+	exit 1
+fi
+
+# 2. Scan staged content for well-known credential shapes.
+patterns='sk-[A-Za-z0-9_-]{20,}|sk-ant-|ghp_[A-Za-z0-9]{20,}|github_pat_|xox[bap]-|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.'
+if hits=$(git grep --cached -n -I -E "$patterns" -- ':!hooks/pre-commit' 2>/dev/null); then
+	echo "pre-commit: possible credentials in staged content:" >&2
+	printf '%s\n' "$hits" >&2
+	echo "Remove them, or commit with --no-verify if this is a false positive." >&2
+	exit 1
+fi

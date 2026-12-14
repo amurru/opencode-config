@@ -22,3 +22,24 @@ the shell permission allowlist, so reach for them first:
 - Use the shell only for what the built-in tools cannot do: running the
   test suite, builds, linters, formatters, package managers and other
   project commands.
+
+## Growing the agent lineup
+
+This is about agent *definitions* (the files under `agents/` and the entries in
+`opencode.jsonc`), not agent instances (the subagent or root sessions created
+at runtime).
+
+A new capability should take the smallest form that works, and only be
+promoted when it earns it:
+
+1. **Command** - an on-demand prompt with an optional model pin. No roster cost.
+2. **Skill** - reusable knowledge or procedure that several agents can load.
+3. **Agent** - only when it needs a distinct artifact, decision authority, or
+   model that the other forms cannot express.
+4. **Session role** - only when it needs durability or parallel ownership
+   across sessions.
+
+Admission rule: before adding an agent, show that it replaces an existing step,
+removes context from the orchestrator, or enables real parallelism. Otherwise
+add it as a command or a skill. Prefer lowering a reasoning variant over adding
+a model, and prune agents that stop earning their slot.
