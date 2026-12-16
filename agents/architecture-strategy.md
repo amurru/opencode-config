@@ -1,7 +1,7 @@
 ---
 description: System-level architecture decisions, technology selection, ADRs, and NFRs. Feeds per-feature guardrails to Engineering Planning (`engineering-planning`).
 mode: subagent
-model: opencode-go/glm-5.3#medium
+model: opencode-go/glm-5.3#high
 # permissions:
 #   - action: edit
 #     resource: "*"

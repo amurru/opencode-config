@@ -1,7 +1,7 @@
 ---
 description: Test strategy, test plans, test case design, coverage analysis. Hands failing tests to Codebase Doctor (`codebase-doctor`).
 mode: subagent
-model: opencode-go/muse-spark-1.3-contributor#medium
+model: opencode-go/deepseek-v4.1-flash#high
 # permissions:
 #   - action: edit
 #     resource: "*"
