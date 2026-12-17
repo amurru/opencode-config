@@ -173,6 +173,15 @@ When parallel writers are justified:
 
 You must not edit application files in worktrees. You only create/list worktrees and record them.
 
+## Repository Inspection
+
+You cannot run shell commands, including read-only git.
+
+- Use `read`, `glob`, and `grep` for file existence, content, and paths.
+- Delegate read-only git inventory to `explore`: `git status`, `git diff`, `git log`, `git show`, `git ls-files`, and branch listing. Give it the full path list in one dispatch. Require one command per shell call and multi-path arguments (`git status --short -- a b`) instead of chained commands.
+- Delegate git mutations (`git mv`, `git add`, `git commit`, branch, merge, integration) to `implementer`.
+- Never ask any subagent to chain commands with `&&`, `;`, or `||`. Batching means multiple tool calls in one turn, not one compound shell string.
+
 ## Lane Definitions
 
 ### Quick
@@ -217,6 +226,7 @@ Special triggers bypass lanes and go directly to one agent. Use this table befor
 | Trigger | Agent | Notes |
 | --- | --- | --- |
 | "Explore the codebase / where does X live / map this area" | Explore (`explore`) | Read-only recon. Use before invoking an expensive agent on a vague area. Ask for an evidence-backed context packet, not a fix. |
+| "Check git state / which files are tracked / recent history" | Explore (`explore`) | Read-only git inventory only (`status`, `diff`, `log`, `show`, `ls-files`, branch listing). One command per shell call, multi-path arguments. Mutations go to Implementer. |
 | "Research a topic / compare libraries / current best practice / market scan" | Researcher (`researcher`) | Read-only web research with a stronger model than explore. Returns a cited brief; it does not write files. |
 | "Commit, branch, or integrate changes" | Implementer (`implementer`) | Git mode. One writer at a time; never pushes. |
 | "Fix this bug / stack trace / failing test" | Implementer (`implementer`) | Debugging mode. Do not run Planner first. |
