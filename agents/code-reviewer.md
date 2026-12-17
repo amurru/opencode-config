@@ -1,7 +1,7 @@
 ---
 description: Reviews diffs and PRs for correctness, maintainability, style, and regression risk. Read-only; complements Security Audit Engine (`security-audit-engine`) (security) and Codebase Doctor (`codebase-doctor`) (debugging).
 mode: subagent
-model: opencode-go/muse-spark-1.3-contributor#high
+model: opencode-go/deepseek-v4.1-flash#high
 # permissions:
 #   - action: edit
 #     resource: "*"

@@ -1,7 +1,7 @@
 ---
 description: Analyzes financial data, advises on accounting treatment, and prepares compliance-ready reports
 mode: subagent
-model: opencode-go/muse-spark-1.3-contributor#medium
+model: opencode-go/deepseek-v4.1-flash#high
 permissions:
   - action: "*"
     resource: "*"

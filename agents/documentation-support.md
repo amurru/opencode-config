@@ -1,7 +1,7 @@
 ---
 description: User guides, API references, runbooks, changelogs, and help-desk triage. Does not do UX design or security response.
 mode: subagent
-model: opencode-go/muse-spark-1.3-contributor#medium
+model: opencode-go/muse-ember-1.1#medium
 # permissions:
 #   - action: edit
 #     resource: "*"

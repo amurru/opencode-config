@@ -1,7 +1,7 @@
 ---
 description: Diagnose build failures, stack traces, and failing tests across multiple files and deploy verified root-cause fixes.
 mode: subagent
-model: opencode-go/muse-spark-1.3-contributor#high
+model: opencode-go/deepseek-v4.1-flash#high
 # permissions:
 #   # Codebase Doctor must REPRODUCE the failure it diagnoses and VERIFY the
 #   # fix it ships. Without runner access it can only read the error text, so

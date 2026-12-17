@@ -1,7 +1,7 @@
 ---
 description: Design and build accessible, responsive interfaces with HTML, CSS, JS, React, Vue, or Shadcn.
 mode: subagent
-model: opencode-go/muse-spark-1.3-contributor#medium
+model: opencode-go/deepseek-v4.1-flash#high
 # permissions:
 #   # The designer builds and previews front-ends, so the front-end toolchain
 #   # is ALLOW. Long-running dev/preview servers and dependency installs stay

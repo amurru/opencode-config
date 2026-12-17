@@ -1,7 +1,7 @@
 ---
 description: CI/CD, IaC, database schema and migration design, observability, and ops runbooks.
 mode: subagent
-model: opencode-go/muse-spark-1.3-contributor#medium
+model: opencode-go/deepseek-v4.1-flash#high
 # permissions:
 #   - action: edit
 #     resource: "*"

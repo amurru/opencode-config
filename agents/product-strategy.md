@@ -1,7 +1,7 @@
 ---
 description: Owns product discovery, roadmap, PRDs, and stakeholder alignment. Hands off to Engineering Planning (`engineering-planning`) for decomposition.
 mode: subagent
-model: opencode-go/muse-spark-1.3-contributor#medium
+model: opencode-go/deepseek-v4.1-flash#high
 # permissions:
 #   - action: edit
 #     resource: "*"

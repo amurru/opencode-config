@@ -1,7 +1,7 @@
 ---
 description: Orchestrates lanes, enforces handoffs, and gates Full-lane changes. Does not write code.
 mode: primary
-model: opencode-go/muse-spark-1.3-contributor#medium
+model: opencode-go/deepseek-v4.1-flash#high
 # permissions:
 #   - action: edit
 #     resource: "*"

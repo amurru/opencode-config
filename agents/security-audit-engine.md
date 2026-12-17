@@ -1,7 +1,7 @@
 ---
 description: Audit code for OWASP Top 10, secret leaks, crypto misuse, and access-control flaws with verified, prioritized remediation.
 mode: subagent
-model: opencode-go/muse-spark-1.3-contributor#high
+model: opencode-go/deepseek-v4.1-flash#high
 # permissions:
 #   - action: edit
 #     resource: "*.md"

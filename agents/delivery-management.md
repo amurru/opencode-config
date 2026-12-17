@@ -1,7 +1,7 @@
 ---
 description: Plans sprints, tracks delivery risks, and coordinates cross-agent workstreams
 mode: subagent
-model: opencode-go/muse-spark-1.3-contributor#low
+model: opencode-go/muse-ember-1.1#medium
 # permissions:
 #   - action: edit
 #     resource: "docs/**"

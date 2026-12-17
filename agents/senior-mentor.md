@@ -1,7 +1,7 @@
 ---
 description: Teach concepts with mental models, non-obvious gotchas, edge cases, and senior-level tricks.
 mode: subagent
-model: opencode-go/muse-spark-1.3-contributor#medium
+model: opencode-go/deepseek-v4.1-flash#high
 # permissions:
 #   - action: edit
 #     resource: "*"

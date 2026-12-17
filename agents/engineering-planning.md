@@ -1,7 +1,7 @@
 ---
 description: Convert feature requests and PRDs into atomic, dependency-mapped development blueprints with architectural guardrails.
 mode: subagent
-model: opencode-go/muse-spark-1.3-contributor#high
+model: opencode-go/deepseek-v4.1-flash#high
 # permissions:
 #   - action: edit
 #     resource: "*"
