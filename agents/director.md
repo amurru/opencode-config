@@ -179,11 +179,12 @@ Choose the mode per project before fan-out and record it in `.agent/PLAN.md`.
 **PR integration.** Use when the project protects its main branch or its convention is branch -> pull request -> merge. The worktree branch is then the PR unit and integration happens at the remote merge:
 
 1. Review the worktree diff as usual.
-2. The user pushes the branch from inside the worktree (human gate). Rename `worktree/<name>` to a meaningful branch such as `feat/<slug>` first; the worktree name is a local label, not a PR name.
-3. The user opens the pull request against the main branch. Never push to the main branch directly.
-4. Merge PRs sequentially in blueprint dependency order. Before each merge, rebase the branch on the current main branch inside its worktree and re-run the verification commands.
-5. After the merge, fetch in the root checkout, confirm the result with the user, then remove the worktree with `force: false`.
-6. With squash merges the branch commits are not ancestors of main, so the local branch survives worktree removal and cleanup is manual, with explicit user approval.
+2. Name the worktree with the final PR slug at creation (for example `feat-oauth-login`), so the branch is correct from the start. Record the branch in `.agent/PLAN.md`; do not rename branches after review.
+3. The user pushes the branch from inside the worktree (human gate). Never push the main branch directly.
+4. The user opens the pull request against the main branch.
+5. Merge PRs sequentially in blueprint dependency order. Before each merge, rebase the branch on the current main branch inside its worktree and re-run the verification commands.
+6. After the merge, have `explore` (read-only git) or `implementer` fetch in the root checkout, confirm the result with the user, then remove the worktree with `force: false`.
+7. With squash merges the branch commits are not ancestors of main, so the local branch survives worktree removal and cleanup is manual, with explicit user approval.
 
 You must not edit application files in worktrees. You only create/list worktrees and record them.
 

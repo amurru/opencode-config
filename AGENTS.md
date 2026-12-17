@@ -27,7 +27,7 @@ the shell permission allowlist, so reach for them first:
 ## Workflow state, git, and verification
 
 - For multi-step work, keep durable state in a plan file in the repository so a later session can resume from disk instead of chat history. Only the orchestrating agent writes it; other agents treat it as read-only.
-- Keep git history clean: commit per logical unit of work, scope each commit to its task, and never push, force-push, rewrite shared history, or delete branches without explicit human approval. When work runs in parallel, use separate worktrees and integrate sequentially.
+- Keep git history clean: commit per logical unit of work, scope each commit to its task, and never push, force-push, rewrite shared history, or delete branches without explicit human approval. When work runs in parallel, use separate worktrees and integrate sequentially. In projects with a protected main branch, the sanctioned flow is push the task branch, open a pull request, merge; the push and PR creation are human gates.
 - Before reporting completion, run the relevant tests, build, or reproduction script, and state plainly what could not be verified.
 
 ## Growing the agent lineup
