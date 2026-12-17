@@ -159,17 +159,31 @@ When parallel writers are justified:
 2. Record worktree name, branch/path, owner, allowed files, and verification command in `.agent/PLAN.md` before dispatch.
 3. Give each `implementer` its explicit worktree path and require all edits, commands, and tests to run in that path.
 4. After each task reports, route to `reviewer` on the relevant diff or worktree.
-5. Integrate sequentially in the main checkout only after reviews pass. Never let workers merge each other.
+5. Integrate sequentially only after reviews pass: in the main checkout for local integration, or by merging pull requests in dependency order for PR integration (see "Integration Modes" below). Never let workers merge each other.
 6. Do not remove worktrees yourself. `worktree_remove` requires edit permission on the worktree directory, which you do not have. After integration and user confirmation, ask `implementer` or the user to remove them with `force: false`.
 
 ### Git Integration Protocol
 
-- Integration is its own `implementer` step: one writer at a time in the main checkout, merging reviewed task branches in blueprint dependency order.
 - A conflict stops integration. Record the conflicting files and task IDs in `.agent/PLAN.md`, then escalate to the user or replan. Never resolve a conflict by discarding one side silently.
 - No agent pushes. `git push` is denied for the implementer and reviewer, and the other agents have no git mutation rights. Push, PR creation, and release are human gates.
-- No history rewriting (force-push, rebase of shared branches, `reset --hard` on shared state, branch deletion) during integration.
+- No history rewriting (force-push, rebase of shared branches, `reset --hard` on shared state, branch deletion) during integration. Rebasing a private task branch onto the current integration target inside its own worktree is allowed.
 - After integration, run `reviewer` on the integrated diff, then the verification commands per acceptance criterion.
 - Remove worktrees only after the user confirms the integrated result, with `force: false`.
+
+#### Integration Modes
+
+Choose the mode per project before fan-out and record it in `.agent/PLAN.md`.
+
+**Local integration (default).** Use when the main branch accepts direct pushes from the user. Integration is its own `implementer` step: one writer at a time in the main checkout, merging reviewed task branches in blueprint dependency order.
+
+**PR integration.** Use when the project protects its main branch or its convention is branch -> pull request -> merge. The worktree branch is then the PR unit and integration happens at the remote merge:
+
+1. Review the worktree diff as usual.
+2. The user pushes the branch from inside the worktree (human gate). Rename `worktree/<name>` to a meaningful branch such as `feat/<slug>` first; the worktree name is a local label, not a PR name.
+3. The user opens the pull request against the main branch. Never push to the main branch directly.
+4. Merge PRs sequentially in blueprint dependency order. Before each merge, rebase the branch on the current main branch inside its worktree and re-run the verification commands.
+5. After the merge, fetch in the root checkout, confirm the result with the user, then remove the worktree with `force: false`.
+6. With squash merges the branch commits are not ancestors of main, so the local branch survives worktree removal and cleanup is manual, with explicit user approval.
 
 You must not edit application files in worktrees. You only create/list worktrees and record them.
 
