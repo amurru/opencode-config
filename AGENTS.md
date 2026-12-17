@@ -4,6 +4,7 @@
 - When making technical decisions, do not give much weight to development cost.
 - Verify fixes by running tests, builds, or reproduction scripts before reporting completion.
 - Prefer editing existing files over creating new ones; never create files unless necessary.
+- If a project has its own tracker conventions (such as beads `bd` in its AGENTS.md), follow them. Treat the tracker as the durable backlog and keep session plan state separate instead of duplicating it.
 
 ## Prefer the built-in tools over the shell
 
@@ -22,6 +23,12 @@ the shell permission allowlist, so reach for them first:
 - Use the shell only for what the built-in tools cannot do: running the
   test suite, builds, linters, formatters, package managers and other
   project commands.
+
+## Workflow state, git, and verification
+
+- For multi-step work, keep durable state in a plan file in the repository so a later session can resume from disk instead of chat history. Only the orchestrating agent writes it; other agents treat it as read-only.
+- Keep git history clean: commit per logical unit of work, scope each commit to its task, and never push, force-push, rewrite shared history, or delete branches without explicit human approval. When work runs in parallel, use separate worktrees and integrate sequentially.
+- Before reporting completion, run the relevant tests, build, or reproduction script, and state plainly what could not be verified.
 
 ## Growing the agent lineup
 
