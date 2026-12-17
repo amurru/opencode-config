@@ -259,16 +259,46 @@ async function inspectCheckout(directory: string, signal: AbortSignal): Promise<
 }
 
 /**
+ * Refs that may contain the worktree's branch: the root checkout's HEAD, the
+ * usual trunk names, and their remote-tracking counterparts. Integration can
+ * happen locally or through a merged pull request, so the root checkout alone
+ * is not a reliable target.
+ */
+async function integrationTargets(root: string, branch: string, signal: AbortSignal): Promise<string[]> {
+	const targets = ["main", "master", "origin/HEAD", "origin/main", "origin/master"];
+	try {
+		const current = (await run("git", ["-C", root, "symbolic-ref", "--short", "HEAD"], signal)).trim();
+		if (current) targets.unshift(current);
+	} catch (error) {
+		if (signal.aborted) throw abortReason(signal);
+	}
+	return [...new Set(targets)].filter((target) => target !== branch);
+}
+
+/**
  * Deletes the worktree's branch only when its commits are already reachable
- * from the root checkout. Unmerged branches keep their commits, so removing a
- * worktree can never lose work.
+ * from one of the integration targets. Unmerged branches keep their commits,
+ * so removing a worktree can never lose work.
  */
 async function deleteMergedBranch(checkout: Checkout, signal: AbortSignal): Promise<void> {
 	try {
-		const target = (await run("git", ["-C", checkout.root, "symbolic-ref", "--short", "HEAD"], signal)).trim();
-		if (!target || target === checkout.branch) return;
-		await run("git", ["-C", checkout.root, "merge-base", "--is-ancestor", checkout.branch, target], signal);
-		await run("git", ["-C", checkout.root, "branch", "-d", checkout.branch], signal);
+		for (const target of await integrationTargets(checkout.root, checkout.branch, signal)) {
+			try {
+				await run("git", ["-C", checkout.root, "merge-base", "--is-ancestor", checkout.branch, target], signal);
+			} catch (error) {
+				if (signal.aborted) throw abortReason(signal);
+				continue;
+			}
+			try {
+				await run("git", ["-C", checkout.root, "branch", "-d", checkout.branch], signal);
+			} catch (error) {
+				if (signal.aborted) throw abortReason(signal);
+				// The commits are verified reachable from `target`, so a forced
+				// delete is safe even when HEAD is on an unrelated branch.
+				await run("git", ["-C", checkout.root, "branch", "-D", checkout.branch], signal);
+			}
+			return;
+		}
 	} catch {
 		// Best effort: an unmerged, detached or already-deleted branch must not
 		// fail the worktree removal itself.

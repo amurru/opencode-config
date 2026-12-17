@@ -188,4 +188,23 @@ describe("herdr worktree strategy", () => {
 		expect(existsSync(directory)).toBe(false);
 		expect(git(["branch", "--list", "unmerged"]).trim()).not.toBe("");
 	});
+
+	test("remove deletes a branch merged into main while the root checkout is elsewhere", async () => {
+		git(["checkout", "-q", "-b", "side"]);
+		const directory = join(root, "merged-elsewhere");
+		git(["worktree", "add", "-q", "-b", "merged-elsewhere", directory]);
+		writeFileSync(join(directory, "pr.txt"), "pr\n");
+		git(["add", "."], directory);
+		git(["commit", "-qm", "pr work"], directory);
+		git(["checkout", "-q", "main"]);
+		git(["merge", "-q", "--no-ff", "-m", "merge pr", "merged-elsewhere"]);
+		git(["checkout", "-q", "side"]);
+		try {
+			await strategy().remove({ directory, force: true }, { signal: signal() });
+			expect(existsSync(directory)).toBe(false);
+			expect(git(["branch", "--list", "merged-elsewhere"]).trim()).toBe("");
+		} finally {
+			git(["checkout", "-q", "main"]);
+		}
+	});
 });
