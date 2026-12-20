@@ -337,6 +337,9 @@
         { "action": "subagent", "resource": "*", "effect": "allow" },
       ],
     },
+    "title": {
+      "model": "opencode-go/hy4-flash"
+    },
   },
   "websearch": {
     "provider": "tavily",
