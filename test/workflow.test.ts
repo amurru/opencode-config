@@ -33,6 +33,7 @@ const EXPECTED_AGENTS: Record<string, { mode: string; model: string }> = {
 	"security-auditor": { mode: "subagent", model: "opencode-go/glm-5.3#high" },
 	"support-writer": { mode: "subagent", model: "opencode-go/muse-ember-1.1#medium" },
 	researcher: { mode: "subagent", model: "opencode-go/deepseek-v4.1-flash#high" },
+	"test-runner": { mode: "subagent", model: "opencode-go/hy4-flash#high" },
 };
 
 const MODEL_VARIANTS: Record<string, string[]> = {
@@ -53,6 +54,7 @@ const DIRECTOR_SUBAGENTS = [
 	"reviewer",
 	"security-auditor",
 	"support-writer",
+	"test-runner",
 ];
 
 function parseFrontmatter(text: string): { data: Record<string, any>; body: string } {
@@ -258,7 +260,24 @@ describe("enforced agent boundaries", () => {
 		expect(effectFor(auditor, "shell", "node exploit.js")).toBe("deny");
 		expect(effectFor(auditor, "shell", "bun test")).toBe("deny");
 		expect(effectFor(auditor, "shell", "git commit -m test")).toBe("deny");
+		expect(effectFor(auditor, "shell", "rm -rf .")).toBe("deny");
 		expect(effectFor(auditor, "subagent", "implementer")).toBe("deny");
+		expect(effectFor(auditor, "subagent", "test-runner")).toBe("allow");
+	});
+
+	test("test runner can run verification commands but cannot edit, mutate git, or nest agents", () => {
+		const runner = agents.get("test-runner")!;
+		expect(effectFor(runner, "edit", "src/app.ts")).toBe("deny");
+		expect(effectFor(runner, "edit", "tests/app.test.ts")).toBe("deny");
+		expect(effectFor(runner, "shell", "bun test")).toBe("allow");
+		expect(effectFor(runner, "shell", "go test -count=1 ./...")).toBe("allow");
+		expect(effectFor(runner, "shell", "pytest tests/")).toBe("allow");
+		expect(effectFor(runner, "shell", "make test-e2e")).toBe("allow");
+		expect(effectFor(runner, "shell", "node exploit.js")).toBe("deny");
+		expect(effectFor(runner, "shell", "git commit -m test")).toBe("deny");
+		expect(effectFor(runner, "shell", "git push origin main")).toBe("deny");
+		expect(effectFor(runner, "shell", "rm -rf .")).toBe("deny");
+		expect(effectFor(runner, "subagent", "implementer")).toBe("deny");
 	});
 
 	test("support writer can edit only docs and delivery artifacts, with read-only git shell", () => {
