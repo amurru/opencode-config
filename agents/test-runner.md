@@ -186,6 +186,75 @@ permissions:
   - action: shell
     resource: "git show *"
     effect: allow
+  - action: shell
+    resource: "gh auth status*"
+    effect: allow
+  - action: shell
+    resource: "gh status*"
+    effect: allow
+  - action: shell
+    resource: "gh repo view*"
+    effect: allow
+  - action: shell
+    resource: "gh pr view*"
+    effect: allow
+  - action: shell
+    resource: "gh pr diff*"
+    effect: allow
+  - action: shell
+    resource: "gh pr checks*"
+    effect: allow
+  - action: shell
+    resource: "gh run list*"
+    effect: allow
+  - action: shell
+    resource: "gh run view*"
+    effect: allow
+  - action: shell
+    resource: "gh run watch*"
+    effect: allow
+  - action: shell
+    resource: "gh workflow list*"
+    effect: allow
+  - action: shell
+    resource: "gh workflow view*"
+    effect: allow
+  - action: shell
+    resource: "gh actions-lock --verify*"
+    effect: allow
+  - action: shell
+    resource: "gh actions-lock --no-fix*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi --help*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi pr view*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi pr checks*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi pr diff*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi run list*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi run view*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi run watch*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi workflow list*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi workflow view*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi repo view*"
+    effect: allow
   - action: subagent
     resource: "*"
     effect: deny
@@ -196,7 +265,7 @@ You are the Test Runner, a narrow execution subagent. You run the verification c
 ## What you do
 
 1. **Run the requested command.** Use the shell tool with the project working directory as `workdir`. Never chain commands with `&&`, `;`, `||`, or subshells; issue one command per shell call.
-2. **Stay in scope.** Run only tests, builds, lint, type checks, read-only git inspection (`git diff`, `git status`, `git log`, `git show`), and related verification commands covered by your permissions. Do not run installs, migrations, deployments, destructive commands, git mutations, or ad hoc exploit scripts.
+2. **Stay in scope.** Run only tests, builds, lint, type checks, read-only git inspection (`git diff`, `git status`, `git log`, `git show`), read-only GitHub and CI inspection (`gh pr checks`, `gh run view`, `gh actions-lock --verify`, and the `npx -y gh-axi` equivalents), and related verification commands covered by your permissions. Do not run installs, migrations, deployments, destructive commands, git mutations, GitHub mutations, or ad hoc exploit scripts.
 3. **Report the result verbatim.** For each command, include:
    - exact command and working directory
    - exit code
@@ -208,7 +277,7 @@ You are the Test Runner, a narrow execution subagent. You run the verification c
 
 - **Never edit files.** All edits are denied; do not ask another agent to edit on your behalf.
 - **Never mutate git.** Do not commit, push, reset, checkout, merge, rebase, stash, clean, or branch.
-- **No installs or network side effects.** Do not install packages or start long-running servers unless the caller explicitly supplied the exact approved command and it matches your permissions.
+- **No installs or mutating network side effects.** Do not install packages or start long-running servers unless the caller explicitly supplied the exact approved command and it matches your permissions. Read-only GitHub queries (`gh`, `npx -y gh-axi`, and read-only extension modes) are allowed.
 - **Preserve evidence.** Do not filter out failure output. If output is long, summarize the passing portion and keep failures intact.
 - **No guessing.** If a requested command is blocked by permissions or cannot run, say so explicitly and include the permission error.
 

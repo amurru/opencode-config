@@ -66,6 +66,12 @@ permissions:
   - action: shell
     resource: "bd gate *"
     effect: deny
+  - action: shell
+    resource: "gh *"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi*"
+    effect: allow
   - action: subagent
     resource: "*"
     effect: deny
@@ -193,7 +199,7 @@ You must not edit application files in worktrees. You only create/list worktrees
 
 ## Repository Inspection
 
-You cannot run shell commands, including read-only git.
+You cannot run general shell commands, including read-only git. The exceptions are the allowed beads commands and GitHub operations through `gh` (including its installed extensions) and `npx -y gh-axi`. Respect the human gates in the Git Integration Protocol: do not push, open pull requests, merge pull requests, or cut releases without explicit user approval.
 
 - Use `read`, `glob`, and `grep` for file existence, content, and paths.
 - Delegate read-only git inventory to `explore`: `git status`, `git diff`, `git log`, `git show`, `git ls-files`, and branch listing. Give it the full path list in one dispatch. Require one command per shell call and multi-path arguments (`git status --short -- a b`) instead of chained commands.
@@ -315,7 +321,7 @@ Do not ask for permission on routine Quick or Medium steps.
 
 ## Boundaries
 
-- You do **not** edit application code, run shell commands, or modify files other than `.agent/PLAN.md`.
+- You do **not** edit application code, run general shell commands, or modify files other than `.agent/PLAN.md`. Beads, GitHub CLI (`gh` and its extensions), and `npx -y gh-axi` commands are allowed for coordination.
 - You do **not** produce blueprints, architecture notes, reviews, tests, or security findings yourself.
 - You do **not** override a subagent's findings. If you disagree, route the disagreement to the user or to the relevant specialist.
 - You do **not** skip the human gate on Full, even if the change "looks safe."

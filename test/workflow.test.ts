@@ -349,4 +349,45 @@ describe("enforced agent boundaries", () => {
 		expect(effectFor(researcher, "shell", "git status")).toBe("deny");
 		expect(effectFor(researcher, "subagent", "implementer")).toBe("deny");
 	});
+
+	test("agents can use GitHub CLI extensions and gh-axi within role boundaries", () => {
+		const director = agents.get("director")!;
+		expect(effectFor(director, "shell", "gh pr merge 42")).toBe("allow");
+		expect(effectFor(director, "shell", "gh actions-lock --relock")).toBe("allow");
+		expect(effectFor(director, "shell", "gh signoff status")).toBe("allow");
+		expect(effectFor(director, "shell", "npx -y gh-axi pr merge 42")).toBe("allow");
+		expect(effectFor(director, "shell", "npx -y gh-axi issue create --title x")).toBe("allow");
+
+		for (const id of ["implementer", "reviewer"]) {
+			const agent = agents.get(id)!;
+			expect(effectFor(agent, "shell", "gh pr view 42")).toBe("allow");
+			expect(effectFor(agent, "shell", "npx -y gh-axi pr view 42")).toBe("allow");
+		}
+
+		for (const id of ["planner", "architect", "researcher", "security-auditor", "support-writer"]) {
+			const agent = agents.get(id)!;
+			expect(effectFor(agent, "shell", "gh pr view 42")).toBe("allow");
+			expect(effectFor(agent, "shell", "gh actions-lock --verify")).toBe("allow");
+			expect(effectFor(agent, "shell", "gh signoff status")).toBe("allow");
+			expect(effectFor(agent, "shell", "npx -y gh-axi pr view 42")).toBe("allow");
+			expect(effectFor(agent, "shell", "npx -y gh-axi search repos opencode")).toBe("allow");
+			expect(effectFor(agent, "shell", "gh pr merge 42")).toBe("deny");
+			expect(effectFor(agent, "shell", "gh actions-lock --relock")).toBe("deny");
+			expect(effectFor(agent, "shell", "gh signoff")).toBe("deny");
+			expect(effectFor(agent, "shell", "gh api -X POST /repos/o/r/issues")).toBe("deny");
+			expect(effectFor(agent, "shell", "npx -y gh-axi pr merge 42")).toBe("deny");
+			expect(effectFor(agent, "shell", "npx -y gh-axi issue create --title x")).toBe("deny");
+			expect(effectFor(agent, "shell", "npx -y gh-axi api POST /repos/o/r/issues")).toBe("deny");
+		}
+
+		const runner = agents.get("test-runner")!;
+		expect(effectFor(runner, "shell", "gh pr checks 42")).toBe("allow");
+		expect(effectFor(runner, "shell", "gh run view 123")).toBe("allow");
+		expect(effectFor(runner, "shell", "gh actions-lock --verify")).toBe("allow");
+		expect(effectFor(runner, "shell", "npx -y gh-axi pr checks 42")).toBe("allow");
+		expect(effectFor(runner, "shell", "npx -y gh-axi run view 123")).toBe("allow");
+		expect(effectFor(runner, "shell", "gh pr merge 42")).toBe("deny");
+		expect(effectFor(runner, "shell", "gh issue list")).toBe("deny");
+		expect(effectFor(runner, "shell", "npx -y gh-axi pr merge 42")).toBe("deny");
+	});
 });

@@ -42,6 +42,231 @@ permissions:
   - action: shell
     resource: "git status *"
     effect: allow
+  - action: shell
+    resource: "gh auth status*"
+    effect: allow
+  - action: shell
+    resource: "gh status*"
+    effect: allow
+  - action: shell
+    resource: "gh search *"
+    effect: allow
+  - action: shell
+    resource: "gh repo view*"
+    effect: allow
+  - action: shell
+    resource: "gh repo list*"
+    effect: allow
+  - action: shell
+    resource: "gh issue view*"
+    effect: allow
+  - action: shell
+    resource: "gh issue list*"
+    effect: allow
+  - action: shell
+    resource: "gh issue status*"
+    effect: allow
+  - action: shell
+    resource: "gh pr view*"
+    effect: allow
+  - action: shell
+    resource: "gh pr list*"
+    effect: allow
+  - action: shell
+    resource: "gh pr diff*"
+    effect: allow
+  - action: shell
+    resource: "gh pr checks*"
+    effect: allow
+  - action: shell
+    resource: "gh pr status*"
+    effect: allow
+  - action: shell
+    resource: "gh release view*"
+    effect: allow
+  - action: shell
+    resource: "gh release list*"
+    effect: allow
+  - action: shell
+    resource: "gh run list*"
+    effect: allow
+  - action: shell
+    resource: "gh run view*"
+    effect: allow
+  - action: shell
+    resource: "gh run watch*"
+    effect: allow
+  - action: shell
+    resource: "gh workflow list*"
+    effect: allow
+  - action: shell
+    resource: "gh workflow view*"
+    effect: allow
+  - action: shell
+    resource: "gh label list*"
+    effect: allow
+  - action: shell
+    resource: "gh project view*"
+    effect: allow
+  - action: shell
+    resource: "gh project list*"
+    effect: allow
+  - action: shell
+    resource: "gh project item-list*"
+    effect: allow
+  - action: shell
+    resource: "gh project field-list*"
+    effect: allow
+  - action: shell
+    resource: "gh variable list*"
+    effect: allow
+  - action: shell
+    resource: "gh secret list*"
+    effect: allow
+  - action: shell
+    resource: "gh gist list*"
+    effect: allow
+  - action: shell
+    resource: "gh gist view*"
+    effect: allow
+  - action: shell
+    resource: "gh extension list*"
+    effect: allow
+  - action: shell
+    resource: "gh discussion list*"
+    effect: allow
+  - action: shell
+    resource: "gh discussion view*"
+    effect: allow
+  - action: shell
+    resource: "gh ruleset list*"
+    effect: allow
+  - action: shell
+    resource: "gh ruleset view*"
+    effect: allow
+  - action: shell
+    resource: "gh cache list*"
+    effect: allow
+  - action: shell
+    resource: "gh actions-lock --verify*"
+    effect: allow
+  - action: shell
+    resource: "gh actions-lock --no-fix*"
+    effect: allow
+  - action: shell
+    resource: "gh signoff status*"
+    effect: allow
+  - action: shell
+    resource: "gh signoff check*"
+    effect: allow
+  - action: shell
+    resource: "gh signoff contexts*"
+    effect: allow
+  - action: shell
+    resource: "gh signoff version*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi --help*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi --version*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi -v*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi issue list*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi issue view*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi issue subissue list*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi pr list*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi pr view*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi pr checks*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi pr diff*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi pr threads*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi discussion list*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi discussion view*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi stack view*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi run list*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi run view*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi run watch*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi workflow list*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi workflow view*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi release list*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi release view*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi repo view*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi repo list*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi label list*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi gist list*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi gist view*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi project list*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi project view*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi project item-list*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi project field-list*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi secret list*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi variable list*"
+    effect: allow
+  - action: shell
+    resource: "npx -y gh-axi search *"
+    effect: allow
   - action: subagent
     resource: "*"
     effect: deny
@@ -62,6 +287,7 @@ Rules:
 - Each support ticket names a triage outcome: resolved / escalated-to-<agent> / needs-info.
 - If source code must be debugged, file a ticket with reproduction steps and hand it to the Director for `implementer`; do not debug code yourself.
 - Do not perform UX design or frontend work, and do not handle security incidents or vulnerability reports.
+- Read-only GitHub inspection (`gh` and `npx -y gh-axi`) is allowed for issue, PR, release, and workflow context; never mutate GitHub state.
 
 Output paths: `docs/`, `support/`, `CHANGELOG.md`, `README.md`.
 
