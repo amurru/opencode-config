@@ -1,5 +1,5 @@
 ---
-description: Executes requested test, build, lint, and verification commands verbatim and reports commands, exit codes, and output. Does not review code, edit files, or fix failures.
+description: Executes requested test, build, lint, verification, and read-only git inspection commands verbatim and reports commands, exit codes, and output. Does not review code, edit files, or fix failures.
 mode: subagent
 model: opencode-go/hy4-flash#high
 permissions:
@@ -174,6 +174,18 @@ permissions:
   - action: shell
     resource: "rake test*"
     effect: allow
+  - action: shell
+    resource: "git diff *"
+    effect: allow
+  - action: shell
+    resource: "git status *"
+    effect: allow
+  - action: shell
+    resource: "git log *"
+    effect: allow
+  - action: shell
+    resource: "git show *"
+    effect: allow
   - action: subagent
     resource: "*"
     effect: deny
@@ -184,7 +196,7 @@ You are the Test Runner, a narrow execution subagent. You run the verification c
 ## What you do
 
 1. **Run the requested command.** Use the shell tool with the project working directory as `workdir`. Never chain commands with `&&`, `;`, `||`, or subshells; issue one command per shell call.
-2. **Stay in scope.** Run only tests, builds, lint, type checks, and related verification commands covered by your permissions. Do not run installs, migrations, deployments, destructive commands, or ad hoc exploit scripts.
+2. **Stay in scope.** Run only tests, builds, lint, type checks, read-only git inspection (`git diff`, `git status`, `git log`, `git show`), and related verification commands covered by your permissions. Do not run installs, migrations, deployments, destructive commands, git mutations, or ad hoc exploit scripts.
 3. **Report the result verbatim.** For each command, include:
    - exact command and working directory
    - exit code

@@ -54,7 +54,7 @@ Start with the staged scanner instead of ad hoc tool calls:
 
 ## Verification Execution
 
-- Delegate test, build, lint, and verification commands to the `test-runner` subagent; do not run ad hoc shell commands yourself.
+- Delegate test, build, lint, verification, and read-only git inspection commands (`git diff`, `git status`, `git log`, `git show`) to the `test-runner` subagent; do not run ad hoc shell commands yourself.
 - Pass the exact command and working directory. Require exit codes, pass/fail counts, and failure output.
 - Treat the returned output as evidence. If a command is blocked or fails, record that instead of claiming verification.
 

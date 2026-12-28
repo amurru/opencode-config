@@ -273,6 +273,10 @@ describe("enforced agent boundaries", () => {
 		expect(effectFor(runner, "shell", "go test -count=1 ./...")).toBe("allow");
 		expect(effectFor(runner, "shell", "pytest tests/")).toBe("allow");
 		expect(effectFor(runner, "shell", "make test-e2e")).toBe("allow");
+		expect(effectFor(runner, "shell", "git diff --stat")).toBe("allow");
+		expect(effectFor(runner, "shell", "git status --short")).toBe("allow");
+		expect(effectFor(runner, "shell", "git log --oneline -5")).toBe("allow");
+		expect(effectFor(runner, "shell", "git show HEAD")).toBe("allow");
 		expect(effectFor(runner, "shell", "node exploit.js")).toBe("deny");
 		expect(effectFor(runner, "shell", "git commit -m test")).toBe("deny");
 		expect(effectFor(runner, "shell", "git push origin main")).toBe("deny");
